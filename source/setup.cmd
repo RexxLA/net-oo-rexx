@@ -1,12 +1,12 @@
 @echo off
 rem ----------------------------------------------------------------------------
 rem
-rem Copyright (c) 2021-2025 Rexx Language Association. All rights reserved.
+rem Copyright (c) 2021-2026 Rexx Language Association. All rights reserved.
 rem
 rem This program and the accompanying materials are made available under
 rem the terms of the Common Public License v1.0 which accompanies this
 rem distribution. A copy is also available at the following address:
-rem https://www.oorexx.org/license.html                         */
+rem https://www.oorexx.org/license.html
 rem
 rem Redistribution and use in source and binary forms, with or
 rem without modification, are permitted provided that the following
@@ -36,19 +36,19 @@ rem SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 rem
 rem ----------------------------------------------------------------------------
 
-echo creating 'run.cmd' and 'setenv.cmd' scripts using 'setup.rex' ...
-rem use rexx.exe of this unzipped archive
+rem Creates the scripts that make the ooRexx in this directory (and the packages, if any)
+rem usable, by running "setupoorexx.rex" (ooRexx) or "setup.rex" (net-oo-rexx).
+rem This script is the same for both, and can be started from any directory.
 
-IF EXIST "oorexx\bin\rexx.exe" goto portable
+setlocal
+set "script=%~dp0setupoorexx.rex"
+if not exist "%script%" set "script=%~dp0setup.rex"
 
-   echo using any rexx.exe available on this system to execute 'setup.rex'
-   echo rexx.exe setup.rex
-   rexx.exe setup.rex
-   goto end
+rem portable ooRexx, net-oo-rexx, or an installed ooRexx
+set "rexx=%~dp0bin\rexx.exe"
+if not exist "%rexx%" set "rexx=%~dp0oorexx\bin\rexx.exe"
+if not exist "%rexx%" set "rexx=rexx.exe"
 
-:portable
-   echo using 'oorexx\bin\rexx.exe' (assuming portable rexx) to execute 'setup.rex'
-   echo oorexx\bin\rexx.exe setup.rex
-   oorexx\bin\rexx.exe setup.rex
-:end
-
+echo running "%script%" with "%rexx%" ...
+"%rexx%" "%script%"
+exit /b %errorlevel%

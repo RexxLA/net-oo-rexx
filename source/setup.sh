@@ -1,12 +1,12 @@
 #!/bin/sh
 # ----------------------------------------------------------------------------
 #
-# Copyright (c) 2021-2025 Rexx Language Association. All rights reserved.
+# Copyright (c) 2021-2026 Rexx Language Association. All rights reserved.
 #
 # This program and the accompanying materials are made available under
 # the terms of the Common Public License v1.0 which accompanies this
 # distribution. A copy is also available at the following address:
-# https://www.oorexx.org/license.html                         */
+# https://www.oorexx.org/license.html
 #
 # Redistribution and use in source and binary forms, with or
 # without modification, are permitted provided that the following
@@ -36,14 +36,20 @@
 #
 # ----------------------------------------------------------------------------
 
-echo "creating 'run' and 'setenv' scripts using 'setup.rex' ..."
+# Creates the scripts that make the ooRexx in this directory (and the packages, if any)
+# usable, by running "setupoorexx.rex" (ooRexx) or "setup.rex" (net-oo-rexx).
+# This script is the same for both, and can be started from any directory.
 
-if [ -e "oorexx/bin/rexx" ] ; then
-   echo "using 'oorexx/bin/rexx' (assuming portable rexx) to execute 'setup.rex'"
-   echo "oorexx/bin/rexx setup.rex"
-   oorexx/bin/rexx setup.rex
-else
-   echo "using any 'rexx' available on this system to execute 'setup.rex'"
-   echo "rexx setup.rex"
-   rexx setup.rex
+here=`dirname "$0"`
+here=`CDPATH= cd "$here" && pwd` || exit 1
+
+script="$here/setupoorexx.rex"
+[ -f "$script" ] || script="$here/setup.rex"
+
+if   [ -f "$here/bin/rexx" ]        ; then rexx="$here/bin/rexx"           # portable ooRexx
+elif [ -f "$here/oorexx/bin/rexx" ] ; then rexx="$here/oorexx/bin/rexx"    # net-oo-rexx
+else rexx=rexx                                                             # installed ooRexx
 fi
+
+echo "running \"$script\" with \"$rexx\" ..."
+"$rexx" "$script"

@@ -54,11 +54,17 @@ Directions in a nutshell
   run oorexxshell          ./run oorexxshell          | runs oorexxshell (a script)
 
   run rexx testoorexx.rex  ./run rexx testoorexx.rex  | use portable ooRexx to run testoorexx.rex
-  run rexx which_rexx.rex                             | use portable ooRexx to run which_rexx.rex
+  run rexx which_rexx.rex  ./run rexx which_rexx.rex  | use portable ooRexx to run which_rexx.rex
+
+  the following commands are for Windows, on Unix use "./run" instead of "run":
 
   run rexxdebugger packages/rexxdebugger/tutorial.rex | use portable ooRexx to run the rexxdebugger with its tutorial.rex
 
   run nrc -exec which_rexx.rex                        | use NetRexx to run which_rexx.rex
+
+  Any number of arguments is possible, arguments with blanks must be enclosed in
+  double quotes. The script returns the return code of the program. To run it from
+  your own Windows batch file use "call", e.g., "call run rexx testoorexx.rex".
 
 
   ----------------------------------------------------------------------------------------
@@ -164,7 +170,7 @@ NOTE # 3: Dual Installations (Linux & Windows)
           for Linux (WSL2) and other mechanisms like VirtualBox shared folders.
 
           Once you have run the necessary initializer scripts (setup.cmd under
-          Windows, and ./setup under Linux/WSL), you will be able to use the
+          Windows, and ./setup.sh under Linux/WSL), you will be able to use the
           other scripts (run/setenv) under both operating systems.  For example,
           you can test a program under Windows, then use the "wsl" command to
           switch to Ubuntu, and test the same program under Ubuntu, while sharing
@@ -173,7 +179,7 @@ NOTE # 3: Dual Installations (Linux & Windows)
           About WSL, cf. <https://learn.microsoft.com/en-us/windows/wsl/about>
 
 ---------------------------------------
-NOTE # 4: rerun the "setup.cmd" (Windows)/"setup" (Unix) script each time the
+NOTE # 4: rerun the "setup.cmd" (Windows)/"setup.sh" (Unix) script each time the
           portable files get relocated or, if on a USB stick, each time you
           plug in the USB stick. This will recreate on Windows the "run.cmd"
           and "setenv.cmd"  scripts, on Unix the "run" and "setenv" scripts,
@@ -188,6 +194,14 @@ NOTE # 5: bsf4oorexx (ooRexx-Java bridge)
           found or set the environment variable JAVA_HOME to point to the Java
           home directory in which the Java subdirectories 'bin', 'lib' and the
           like are located.
+
+          If JAVA_HOME is set at the time you use the "run" or "setenv" scripts,
+          then that Java gets used. If it is not set, then they use the Java
+          that the "setup" script found on the PATH. Therefore rerun the "setup"
+          script after installing Java or after changing to another version.
+
+          The "run" and "setenv" scripts set the environment variable
+          BSF4Rexx_quiet to 1 (fewer messages), if it is not set already.
 
           You can download Java/OpenJDK from the Internet (usually for free),
           e.g., from Amazon, azul, bellsoft, IBM, Microsoft, ORACLE, SAP, and
@@ -255,4 +269,4 @@ Alternatively, communicate via the ooRexx developer list (cf. [2], [3]).
     in the regular versions of ooRexx.
 
 ----------------
-as of 2026-01-17, rgf
+as of 2026-12-30, rgf
