@@ -11,7 +11,7 @@ call pushd
 cache = setupCache(cache, .SysCArgs[1])
 
 call zipCollect -
-    "https://sourceforge.net/projects/bsf4oorexx/files/GA/BSF4ooRexx-850.20240304-GA/BSF4ooRexx_install_v850-20260326-refresh.zip/download", -
+    getLatestBSF4ooRexxZIP("https://sourceforge.net/projects/bsf4oorexx/files/GA/BSF4ooRexx-850.20240304-GA"), -
     cache, -
     "BSF4ooRexx850"
 

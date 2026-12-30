@@ -692,6 +692,47 @@ Error 98 - Execution error.
 
 
 --------------------------------------------------------------------------------
+::routine "getLatestBSF4ooRexxZIP" public
+    -- With an URL like "https://sourceforge.net/projects/bsf4oorexx/files/GA/BSF4ooRexx-850.20240304-GA",
+    -- returns the URL of the most recent installation ZIP file.
+    use strict arg URL, verbose=.false
+    verbose |= .verbose
+
+    call getHTML URL, verbose
+
+    lines = result
+    /*
+    Expected format:
+        <th scope="row" headers="files_name_h"><a href="https://sourceforge.net/projects/bsf4oorexx/files/GA/BSF4ooRexx-850.20240304-GA/BSF4ooRexx_install_v850-20261230-refresh.zip/download"
+    The date in the filename decides which one is the most recent.
+    Older ZIP files get renamed to "x-deprecated-BSF4ooRexx_install_...", they are ignored.
+    */
+    latestZIP = ""
+    latestDate = ""
+    do line over lines
+        line = line~strip
+        if line~startsWith("<th ") & line~endsWith('.zip/download"') then do
+            parse var line . '<a href="' ZIP_URL '"' .
+            ZIP_URL = ZIP_URL~left(ZIP_URL~length - "/download"~length) -- remove trailing "/download"
+            filename = .File~new(ZIP_URL)~name
+            if \ filename~startsWith("BSF4ooRexx_install_v") then iterate
+            -- BSF4ooRexx_install_v850-20261230-refresh.zip
+            parse var filename "BSF4ooRexx_install_v" version "-" date ".zip"
+            parse var date date "-" . -- remove trailing "-refresh" if present
+            expectedFormat = "Expected format: BSF4ooRexx_install_v<version>-<yyyymmdd>[-refresh].zip"
+            call assert date~length == 8 & date~verify("0123456789") == 0, 98.900, "Date not found in filename" quoted(filename) || .endOfLine || expectedFormat
+            if date > latestDate then do
+                latestDate = date
+                latestZIP = ZIP_URL
+            end
+        end
+    end
+    call assert latestZIP \== "", 98.900, "No BSF4ooRexx installation ZIP found at" quoted(URL)
+
+    return latestZIP
+
+
+--------------------------------------------------------------------------------
 ::routine "relativePath" public
     -- Absolute paths can be too long when displayed though traceOutput.
     -- This helper transforms an absolute path into a relative path by removing

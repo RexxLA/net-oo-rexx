@@ -134,7 +134,7 @@ working copy or Git clone.
 Check if the URLs are up to date:
 
 - `collect_bsf4oorexx850.rex`:  
-  check the BSF4ooRexx URL.
+  check the URL of the BSF4ooRexx folder (the newest ZIP file in it is found automatically).
 - `collect_netrexx.rex`:  
   check the NetRexx URL.
 - `collect_oorexx.rex`:  
